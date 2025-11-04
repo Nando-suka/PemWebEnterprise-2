@@ -19,7 +19,7 @@
 
   <!-- Menu Navigasi -->
   <ul class="nav" id="navMenu">
-    <li class="nav-item"><a class="nav-link active" href="{{ route('home') }}">Home</a></li>
+    <li class="nav-item"><a class="nav-link nav-link {{ Request::is('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
     <li class="nav-item"><a class="nav-link {{ Request::is('about') ? 'active' : '' }}" href="{{ route('about') }}">Tentang Kami</a></li>
     <li class="nav-item"><a class="nav-link {{ Request::is('layanan') ? 'active' : '' }}" href="{{ route('layanan') }}">Layanan Kami</a></li>
     <li class="nav-item"><a class="nav-link {{ Request::is('artikel') ? 'active' : '' }}" href="{{ route('artikel') }}">Artikel</a></li>

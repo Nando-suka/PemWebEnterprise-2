@@ -1,3 +1,9 @@
+/* Mencegah halaman bergerak ke samping dan muncul spasi putih */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 /* Gradient latar navbar */
 .custom-navbar {
     background: linear-gradient(to right, #46074E, rgba(25, 123, 208, 0.8));
@@ -18,7 +24,7 @@
   
   /* Form pencarian */
   .form-control {
-    border-radius: 20px;
+    border-radius: 0;
     padding: 6px 15px;
   }
   
@@ -52,7 +58,7 @@
     background-color: #195395; /* warna khusus sesuai permintaan */
     color: #ffffff;
     border: none;
-    border-radius: 20px;
+    border-radius: 0;
     padding: 6px 22px;
     font-weight: 600;
     font-family: 'Ubuntu', sans-serif;
@@ -101,7 +107,223 @@
     bottom: -4px; /* jarak underline dari teks */
     height: 3px;
     background: #FFFFFF;
-    border-radius: 2px;
+    border-radius: 0;
+  }
+
+  /* =================================== */
+  /* 🍔 RESPONSIVE HAMBURGER MENU STYLES */
+  /* =================================== */
+
+  /* Overlay untuk menu mobile */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+  }
+
+  .overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Custom Navbar Container */
+  .custom-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1000;
+  }
+
+  /* Logo Container */
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .logo-img {
+    height: 50px;
+    width: auto;
+  }
+
+  .logo-text {
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  /* Hamburger Button (hidden by default, shown on mobile) */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+    position: relative;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #fff;
+    border-radius: 0;
+    transition: all 0.3s ease;
+  }
+
+  /* Hamburger Animation */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+  }
+
+  /* Navigation Menu */
+  .nav {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 10px;
+    max-width: 100vw; /* cegah meluber melewati viewport */
+  }
+
+  .nav-item {
+    margin: 0;
+  }
+
+  /* Navbar Right (Search & Button) */
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    padding: 6px 15px;
+    gap: 8px;
+  }
+
+  .search-icon {
+    color: #fff;
+    font-size: 20px;
+  }
+
+  .search-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 150px;
+    outline: none;
+  }
+
+  .search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* =================================== */
+  /* 📱 RESPONSIVE STYLES */
+  /* =================================== */
+
+  @media (max-width: 992px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .nav {
+      position: fixed;
+      top: 80px;
+      right: -320px; /* hindari overflow besar yang memicu scroll horizontal */
+      width: 300px;
+      height: calc(100vh - 80px);
+      background: linear-gradient(to right, #46074E, rgba(25, 123, 208, 0.95));
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 30px 20px;
+      transition: right 0.3s ease;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+    }
+
+    .nav.active {
+      right: 0;
+    }
+
+    .nav-item {
+      width: 100%;
+      margin: 0;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 15px 0;
+      margin: 0;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 18px;
+    }
+
+    .navbar-right {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .custom-navbar {
+      padding: 0 15px;
+    }
+
+    .logo-text {
+      font-size: 18px;
+    }
+
+    .logo-img {
+      height: 40px;
+    }
+
+    .nav {
+      width: 280px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .logo-text {
+      font-size: 16px;
+    }
+
+    .nav {
+      width: 100%;
+      right: -100%;
+    }
+
+    .nav.active {
+      right: 0;
+    }
   }
 
   

@@ -670,7 +670,7 @@
 
 .profil-section h2 {
   font-family: 'Ubuntu', sans-serif;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   color: #4A4A4A;
   line-height: 29px;
@@ -681,7 +681,7 @@
 
 .profil-section p {
   font-weight: 300;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 28px;
   color: #555;
 }
@@ -738,9 +738,10 @@
   font-weight: 500;
   line-height: 18px;
   text-align: center;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
+  margin: 0 auto;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -881,7 +882,7 @@
         <h3>MISI</h3>
         <p>
           Memfasilitasi siswa Indonesia untuk menempuh pendidikan di berbagai perguruan tinggi di lebih dari 25 negara maju 
-          di dunia dengan layanan yang profesional. <br><br>
+          di dunia dengan layanan yang profesional.
           Memberikan bantuan konsultasi terhadap siswa/i Indonesia dalam mempersiapkan studinya dari berbagai aspek, 
           baik sosial, budaya, maupun pendidikan.
         </p>

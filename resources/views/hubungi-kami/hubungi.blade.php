@@ -23,6 +23,9 @@
    <!-- Global stylesheet -->
    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
 
+   <!-- ✅ reCAPTCHA Script - TAMBAHKAN INI -->
+  {!! \App\Helpers\ReCaptchaHelper::script() !!}
+
   <style>
     * {
       margin: 0;
@@ -918,9 +921,10 @@
       <!-- Footer: reCAPTCHA & Submit Button -->
       <div class="form-footer">
         <!-- reCAPTCHA -->
-        <div class="recaptcha-container">
-          <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
-        </div>
+        {!! \App\Helpers\ReCaptchaHelper::render() !!}
+        @error('g-recaptcha-response')
+            <div class="text-danger small mt-2">{{ $message }}</div>
+        @enderror
 
         <!-- Submit Button -->
         <button class="btn-kirim">KIRIM PESAN</button>
@@ -954,6 +958,7 @@
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+  <!--
   <script>
     // Form Submit Handler
     document.getElementById('contactForm').addEventListener('submit', function(e) {
@@ -979,6 +984,7 @@
     });
   </script>
   <!-- Footer -->
+  -->
   @include('pemisahan.footer')
 </body>
 </html>
